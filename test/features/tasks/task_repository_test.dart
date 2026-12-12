@@ -15,7 +15,9 @@ void main() {
   });
 
   setUp(() async {
-    databaseHelper = DatabaseHelper.instance;
+    databaseHelper = DatabaseHelper.forTesting(
+      databaseName: 'ritma_tasks_test.db',
+    );
     repository = TaskRepository(databaseHelper: databaseHelper);
 
     final db = await databaseHelper.database;

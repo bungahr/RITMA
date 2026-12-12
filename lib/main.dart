@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/main_navigation.dart';
 import 'features/courses/viewmodels/course_viewmodel.dart';
 import 'features/tasks/viewmodels/task_viewmodel.dart';
 
@@ -29,7 +30,7 @@ class RitmaApp extends StatelessWidget {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const HomePage(),
+      home: const MainNavigation(),
     );
   }
 }

@@ -2,11 +2,16 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class DatabaseHelper {
-  DatabaseHelper._();
+  DatabaseHelper._({String? databaseName}) : _databaseName = databaseName;
 
   static final DatabaseHelper instance = DatabaseHelper._();
 
-  static Database? _database;
+  // Database khusus untuk pengujian.
+  DatabaseHelper.forTesting({required String databaseName})
+    : _databaseName = databaseName;
+
+  final String? _databaseName;
+  Database? _database;
 
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -17,7 +22,7 @@ class DatabaseHelper {
 
   Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
-    final path = join(databasePath, 'ritma.db');
+    final path = join(databasePath, _databaseName ?? 'ritma.db');
 
     return await openDatabase(
       path,
@@ -54,8 +59,10 @@ class DatabaseHelper {
   }
 
   Future<void> closeDatabase() async {
-    final db = await database;
-    await db.close();
-    _database = null;
+    final db = _database;
+    if (db != null) {
+      await db.close();
+      _database = null;
+    }
   }
 }
