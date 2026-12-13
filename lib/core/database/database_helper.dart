@@ -2,14 +2,11 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class DatabaseHelper {
-  DatabaseHelper._({String? databaseName}) : _databaseName = databaseName;
-
+  DatabaseHelper._() : _databaseName = null;
   static final DatabaseHelper instance = DatabaseHelper._();
 
   // Database khusus untuk pengujian.
-  DatabaseHelper.forTesting({required String databaseName})
-    : _databaseName = databaseName;
-
+  DatabaseHelper.forTesting({required this._databaseName});
   final String? _databaseName;
   Database? _database;
 

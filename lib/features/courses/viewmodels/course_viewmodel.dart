@@ -10,10 +10,13 @@ class CourseViewModel extends ChangeNotifier {
     : _repository = repository ?? CourseRepository();
 
   List<Course> _courses = [];
+  Map<int, int> _taskCounts = {};
+
   bool _isLoading = false;
   String? _errorMessage;
 
   List<Course> get courses => _courses;
+  Map<int, int> get taskCounts => _taskCounts;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -24,6 +27,15 @@ class CourseViewModel extends ChangeNotifier {
 
     try {
       _courses = await _repository.getAllCourses();
+      _taskCounts = {};
+
+      for (final course in _courses) {
+        if (course.id != null) {
+          _taskCounts[course.id!] = await _repository.getTaskCountByCourse(
+            course.id!,
+          );
+        }
+      }
     } catch (e) {
       _errorMessage = 'Gagal mengambil data mata kuliah.';
     } finally {
@@ -38,6 +50,7 @@ class CourseViewModel extends ChangeNotifier {
       await loadCourses();
       return true;
     } catch (e) {
+      debugPrint('ERROR TAMBAH MATA KULIAH: $e');
       _errorMessage = 'Gagal menambahkan mata kuliah.';
       notifyListeners();
       return false;
