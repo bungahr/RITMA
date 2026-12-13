@@ -121,96 +121,22 @@ class _CourseViewState extends State<CourseView> {
   }
 
   Future<void> _showCourseForm({Course? course}) async {
-    final formKey = GlobalKey<FormState>();
-    final nameController = TextEditingController(text: course?.name ?? '');
-    final lecturerController = TextEditingController(
-      text: course?.lecturer ?? '',
-    );
-
-    final isEditing = course != null;
-
-    await showDialog(
+    final result = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: Text(isEditing ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah'),
-          content: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Nama Mata Kuliah',
-                    border: OutlineInputBorder(),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Nama mata kuliah wajib diisi.';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: lecturerController,
-                  decoration: const InputDecoration(
-                    labelText: 'Nama Dosen (Opsional)',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Batal'),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                if (!formKey.currentState!.validate()) return;
-
-                final newCourse = Course(
-                  id: course?.id,
-                  name: nameController.text.trim(),
-                  lecturer: lecturerController.text.trim().isEmpty
-                      ? null
-                      : lecturerController.text.trim(),
-                  createdAt: course?.createdAt ?? DateTime.now(),
-                );
-
-                final viewModel = context.read<CourseViewModel>();
-
-                final success = isEditing
-                    ? await viewModel.editCourse(newCourse)
-                    : await viewModel.addCourse(newCourse);
-
-                if (!mounted || !dialogContext.mounted) return;
-
-                if (success) {
-                  Navigator.pop(dialogContext);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isEditing
-                            ? 'Mata kuliah berhasil diperbarui.'
-                            : 'Mata kuliah berhasil ditambahkan.',
-                      ),
-                    ),
-                  );
-                }
-              },
-              child: Text(isEditing ? 'Simpan' : 'Tambah'),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _CourseFormDialog(course: course),
     );
 
-    nameController.dispose();
-    lecturerController.dispose();
+    if (!mounted || result != true) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          course == null
+              ? 'Mata kuliah berhasil ditambahkan.'
+              : 'Mata kuliah berhasil diperbarui.',
+        ),
+      ),
+    );
   }
 
   Future<void> _confirmDelete(Course course) async {
@@ -239,7 +165,6 @@ class _CourseViewState extends State<CourseView> {
     );
 
     if (confirmed != true || course.id == null) return;
-
     if (!mounted) return;
 
     final viewModel = context.read<CourseViewModel>();
@@ -255,6 +180,142 @@ class _CourseViewState extends State<CourseView> {
               : 'Mata kuliah tidak dapat dihapus karena masih memiliki tugas.',
         ),
       ),
+    );
+  }
+}
+
+class _CourseFormDialog extends StatefulWidget {
+  final Course? course;
+
+  const _CourseFormDialog({this.course});
+
+  @override
+  State<_CourseFormDialog> createState() => _CourseFormDialogState();
+}
+
+class _CourseFormDialogState extends State<_CourseFormDialog> {
+  final _formKey = GlobalKey<FormState>();
+
+  late final TextEditingController _nameController;
+  late final TextEditingController _lecturerController;
+
+  bool _isSaving = false;
+
+  bool get _isEditing => widget.course != null;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _nameController = TextEditingController(text: widget.course?.name ?? '');
+
+    _lecturerController = TextEditingController(
+      text: widget.course?.lecturer ?? '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _lecturerController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveCourse() async {
+    if (_isSaving) return;
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isSaving = true;
+    });
+
+    final course = Course(
+      id: widget.course?.id,
+      name: _nameController.text.trim(),
+      lecturer: _lecturerController.text.trim().isEmpty
+          ? null
+          : _lecturerController.text.trim(),
+      createdAt: widget.course?.createdAt ?? DateTime.now(),
+    );
+
+    final viewModel = context.read<CourseViewModel>();
+
+    final success = _isEditing
+        ? await viewModel.editCourse(course)
+        : await viewModel.addCourse(course);
+
+    if (!mounted) return;
+
+    if (success) {
+      Navigator.pop(context, true);
+    } else {
+      setState(() {
+        _isSaving = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _isEditing
+                ? 'Gagal memperbarui mata kuliah.'
+                : 'Gagal menambahkan mata kuliah.',
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(_isEditing ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah'),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              controller: _nameController,
+              enabled: !_isSaving,
+              decoration: const InputDecoration(
+                labelText: 'Nama Mata Kuliah',
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Nama mata kuliah wajib diisi.';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _lecturerController,
+              enabled: !_isSaving,
+              decoration: const InputDecoration(
+                labelText: 'Nama Dosen (Opsional)',
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isSaving ? null : () => Navigator.pop(context, false),
+          child: const Text('Batal'),
+        ),
+        ElevatedButton(
+          onPressed: _isSaving ? null : _saveCourse,
+          child: _isSaving
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(_isEditing ? 'Simpan' : 'Tambah'),
+        ),
+      ],
     );
   }
 }
