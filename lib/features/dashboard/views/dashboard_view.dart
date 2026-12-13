@@ -162,7 +162,7 @@ class _DashboardViewState extends State<DashboardView> {
                     physics: const NeverScrollableScrollPhysics(),
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.65,
+                    childAspectRatio: 1.35,
                     children: [
                       _summaryCard(
                         'Total Tugas',
