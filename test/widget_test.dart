@@ -1,4 +1,3 @@
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:ritma/main.dart';
@@ -17,8 +16,9 @@ void main() {
       ),
     );
 
+    await tester.pump();
+
     expect(find.text('RITMA'), findsOneWidget);
-    expect(find.text('Halo, Mahasiswa! 👋'), findsOneWidget);
-    expect(find.text('Find Your Rhythm'), findsOneWidget);
+    expect(find.text('Find Your Rhythm, Finish Your Tasks.'), findsOneWidget);
   });
 }
