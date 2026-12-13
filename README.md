@@ -1,4 +1,4 @@
-﻿# RITMA â€” Rencana dan Informasi Tugas Mahasiswa
+# RITMA — Rencana dan Informasi Tugas Mahasiswa
 
 **Tagline:** Find Your Rhythm, Finish Your Tasks.
 
@@ -13,7 +13,7 @@ RITMA adalah aplikasi mobile untuk membantu mahasiswa mengelola mata kuliah dan 
 | Dela Kartika | 362558302099 | Dashboard dan Deadline |
 | Juwita Sri Wahyu Ningsih | 362558302035 | Task Explorer |
 
-**Produk:** RITMA â€” Pengelola Tugas Kuliah
+**Produk:** RITMA — Pengelola Tugas Kuliah
 **Pilihan produk:** B
 **Kelas:** 2C TRPL
 
@@ -256,27 +256,27 @@ Pengujian mode pesawat dan ketahanan data setelah aplikasi ditutup paksa perlu d
 
 ```text
 lib/
-â”œâ”€â”€ main.dart
-â”œâ”€â”€ core/
-â”‚   â”œâ”€â”€ constants/
-â”‚   â”œâ”€â”€ database/
-â”‚   â”œâ”€â”€ theme/
-â”‚   â””â”€â”€ widgets/
-â””â”€â”€ features/
-    â”œâ”€â”€ courses/
-    â”‚   â”œâ”€â”€ models/
-    â”‚   â”œâ”€â”€ repositories/
-    â”‚   â”œâ”€â”€ viewmodels/
-    â”‚   â””â”€â”€ views/
-    â”œâ”€â”€ dashboard/
-    â”‚   â””â”€â”€ views/
-    â”œâ”€â”€ tasks/
-    â”‚   â”œâ”€â”€ models/
-    â”‚   â”œâ”€â”€ repositories/
-    â”‚   â”œâ”€â”€ viewmodels/
-    â”‚   â””â”€â”€ views/
-    â””â”€â”€ task_explorer/
-        â””â”€â”€ views/
+├── main.dart
+├── core/
+│   ├── constants/
+│   ├── database/
+│   ├── theme/
+│   └── widgets/
+└── features/
+    ├── courses/
+    │   ├── models/
+    │   ├── repositories/
+    │   ├── viewmodels/
+    │   └── views/
+    ├── dashboard/
+    │   └── views/
+    ├── tasks/
+    │   ├── models/
+    │   ├── repositories/
+    │   ├── viewmodels/
+    │   └── views/
+    └── task_explorer/
+        └── views/
 
 test/
 ```
