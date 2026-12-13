@@ -1,17 +1,286 @@
-# ritma
+﻿# RITMA â€” Rencana dan Informasi Tugas Mahasiswa
 
-A new Flutter project.
+**Tagline:** Find Your Rhythm, Finish Your Tasks.
 
-## Getting Started
+RITMA adalah aplikasi mobile untuk membantu mahasiswa mengelola mata kuliah dan tugas akademik. Aplikasi ini dikembangkan menggunakan Flutter dengan database SQLite lokal agar pengelolaan data dapat dilakukan langsung melalui perangkat.
 
-This project is a starting point for a Flutter application.
+## 1. Anggota Kelompok dan Pembagian Tugas
 
-A few resources to get you started if this is your first Flutter project:
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| Afifa Nur Fitria | 362558302034 | Course Management |
+| Bunga Hendryanda Ramadhani | 362558302031 | Task Management dan integrasi fitur |
+| Dela Kartika | 362558302099 | Dashboard dan Deadline |
+| Juwita Sri Wahyu Ningsih | 362558302035 | Task Explorer |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**Produk:** RITMA â€” Pengelola Tugas Kuliah
+**Pilihan produk:** B
+**Kelas:** 2C TRPL
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 2. Teknologi yang Digunakan
+
+- Flutter dan Dart
+- SQLite sebagai database lokal
+- `sqflite` untuk pengelolaan database
+- Provider untuk state management
+- ChangeNotifier
+- Arsitektur MVVM dan Repository Pattern
+
+## 3. Fitur Aplikasi
+
+### 3.1 Course Management
+- Menampilkan daftar mata kuliah.
+- Menambahkan mata kuliah.
+- Mengedit informasi mata kuliah.
+- Menghapus mata kuliah.
+- Menampilkan nama dosen dan jumlah tugas.
+- Mencegah penghapusan mata kuliah yang masih memiliki tugas terkait.
+
+### 3.2 Task Management
+- Menambahkan tugas dan menghubungkannya dengan mata kuliah.
+- Menampilkan daftar tugas.
+- Mengedit dan menghapus tugas.
+- Menyimpan judul, deskripsi, deadline, dan status tugas.
+- Mengubah status tugas menjadi belum dikerjakan, dikerjakan, atau selesai.
+- Mencari dan memfilter tugas.
+
+### 3.3 Dashboard dan Deadline
+- Menampilkan ringkasan total tugas.
+- Menampilkan jumlah tugas selesai dan belum selesai.
+- Menampilkan jumlah tugas terlambat.
+- Menampilkan deadline terdekat.
+- Menampilkan daftar tugas yang terlambat.
+
+### 3.4 Task Explorer
+- Menampilkan daftar tugas secara lebih lengkap.
+- Mencari tugas berdasarkan judul atau deskripsi.
+- Memfilter tugas berdasarkan mata kuliah.
+- Memfilter berdasarkan status dan keterlambatan.
+- Menampilkan detail tugas.
+
+## 4. Offline Functionality
+
+RITMA menggunakan SQLite untuk menyimpan data secara lokal pada perangkat.
+
+Data mata kuliah dan tugas dikelola melalui database lokal. Aplikasi tidak membutuhkan server eksternal untuk proses penyimpanan dan pengambilan data tersebut.
+
+## 5. Arsitektur Aplikasi
+
+RITMA menggunakan kombinasi **MVVM (Model-View-ViewModel)** dan **Repository Pattern**.
+
+```text
+              VIEW
+        (Tampilan Aplikasi)
+                |
+                v
+            VIEWMODEL
+       (Mengelola State)
+                |
+                v
+           REPOSITORY
+      (Pengelolaan Data)
+                |
+                v
+          SQLITE DATABASE
+          (Penyimpanan)
+```
+
+### Penjelasan Arsitektur
+
+- **Model:** Merepresentasikan struktur data mata kuliah dan tugas.
+- **View:** Menampilkan tampilan aplikasi dan menerima interaksi pengguna.
+- **ViewModel:** Mengelola state dan menghubungkan View dengan Repository.
+- **Repository:** Menangani proses pengambilan, penambahan, perubahan, dan penghapusan data.
+- **SQLite:** Menyimpan data secara lokal pada perangkat.
+
+Provider digunakan untuk menyediakan ViewModel kepada tampilan aplikasi. ViewModel menggunakan ChangeNotifier untuk memberi tahu tampilan ketika terjadi perubahan state.
+
+### Alur Perubahan State
+
+1. Pengguna melakukan tindakan melalui View, misalnya menambahkan tugas.
+2. View memanggil fungsi pada ViewModel.
+3. ViewModel menjalankan proses penyimpanan melalui Repository.
+4. Repository menyimpan data ke SQLite.
+5. Setelah proses berhasil, ViewModel memperbarui data dan memanggil `notifyListeners()`.
+6. View menerima pemberitahuan perubahan melalui Provider dan menampilkan data terbaru.
+
+## 6. Database Schema
+
+Database yang digunakan bernama `ritma.db` dengan versi skema 1.
+
+### 6.1 Tabel `courses`
+
+| Kolom | Tipe Data | Keterangan |
+|---|---|---|
+| id | INTEGER | Primary Key, Auto Increment |
+| name | TEXT | Nama mata kuliah |
+| lecturer | TEXT | Nama dosen |
+| created_at | TEXT | Waktu pembuatan data |
+
+### 6.2 Tabel `tasks`
+
+| Kolom | Tipe Data | Keterangan |
+|---|---|---|
+| id | INTEGER | Primary Key, Auto Increment |
+| course_id | INTEGER | Foreign Key ke `courses.id` |
+| title | TEXT | Judul tugas |
+| description | TEXT | Deskripsi tugas |
+| deadline | TEXT | Tenggat waktu tugas |
+| status | TEXT | Status tugas |
+| created_at | TEXT | Waktu pembuatan data |
+
+### 6.3 Relasi Database
+
+Satu mata kuliah dapat memiliki banyak tugas (one-to-many).
+
+```text
+courses
+-------
+id (PK)
+name
+lecturer
+created_at
+    |
+    | 1
+    |
+    | N
+    v
+tasks
+-----
+id (PK)
+course_id (FK)
+title
+description
+deadline
+status
+created_at
+```
+
+Kolom `tasks.course_id` menjadi foreign key yang mengacu pada `courses.id`.
+
+Aturan khusus aplikasi: mata kuliah tidak dapat dihapus selama masih memiliki tugas yang terhubung.
+
+## 7. Persyaratan Sistem
+
+- Flutter SDK.
+- Dart SDK.
+- Android Studio dan Android SDK.
+- Emulator Android atau perangkat Android fisik.
+- Git untuk mengambil proyek melalui repository.
+
+## 8. Cara Menjalankan Aplikasi
+
+Clone repository:
+
+```bash
+git clone https://github.com/bungahr/RITMA.git
+```
+
+Masuk ke direktori proyek:
+
+```bash
+cd RITMA
+```
+
+Pindah ke branch integrasi:
+
+```bash
+git switch branch-bunga
+```
+
+Instal dependencies:
+
+```bash
+flutter pub get
+```
+
+Periksa perangkat:
+
+```bash
+flutter devices
+```
+
+Jalankan aplikasi:
+
+```bash
+flutter run
+```
+
+## 9. Menjalankan Pengujian
+
+Menjalankan seluruh automated test:
+
+```bash
+flutter test
+```
+
+Memeriksa kualitas kode:
+
+```bash
+flutter analyze
+```
+
+## 10. Hasil Pengujian
+
+### 10.1 Automated Testing
+
+Berdasarkan pengujian terakhir setelah integrasi fitur dan perbaikan tampilan:
+
+| Pengujian | Hasil |
+|---|---|
+| Flutter Analyze | No issues found |
+| Flutter Test | 22 tests passed |
+
+### 10.2 Manual Testing
+
+| Fitur atau Skenario | Hasil |
+|---|---|
+| Menambahkan mata kuliah | Berhasil |
+| Mengedit mata kuliah | Berhasil |
+| Menghapus mata kuliah | Berhasil |
+| Menambahkan tugas | Berhasil |
+| Mengedit tugas | Berhasil |
+| Mengubah status tugas | Berhasil |
+| Menghapus tugas | Berhasil |
+| Mencegah penghapusan mata kuliah yang masih memiliki tugas | Berhasil |
+| Pencarian dan filter tugas | Berhasil |
+| Menampilkan ringkasan Dashboard | Berhasil |
+| Menampilkan deadline dan tugas terlambat | Berhasil |
+| Pencarian dan filter Task Explorer | Berhasil |
+| Menampilkan detail tugas | Berhasil |
+| Integrasi data antarf fitur | Berhasil |
+
+Pengujian mode pesawat dan ketahanan data setelah aplikasi ditutup paksa perlu diverifikasi secara khusus sebelum dinyatakan sebagai pengujian yang berhasil.
+
+## 11. Struktur Direktori
+
+```text
+lib/
+â”œâ”€â”€ main.dart
+â”œâ”€â”€ core/
+â”‚   â”œâ”€â”€ constants/
+â”‚   â”œâ”€â”€ database/
+â”‚   â”œâ”€â”€ theme/
+â”‚   â””â”€â”€ widgets/
+â””â”€â”€ features/
+    â”œâ”€â”€ courses/
+    â”‚   â”œâ”€â”€ models/
+    â”‚   â”œâ”€â”€ repositories/
+    â”‚   â”œâ”€â”€ viewmodels/
+    â”‚   â””â”€â”€ views/
+    â”œâ”€â”€ dashboard/
+    â”‚   â””â”€â”€ views/
+    â”œâ”€â”€ tasks/
+    â”‚   â”œâ”€â”€ models/
+    â”‚   â”œâ”€â”€ repositories/
+    â”‚   â”œâ”€â”€ viewmodels/
+    â”‚   â””â”€â”€ views/
+    â””â”€â”€ task_explorer/
+        â””â”€â”€ views/
+
+test/
+```
+
+## 12. Penutup
+
+RITMA dikembangkan sebagai aplikasi pengelola tugas kuliah untuk membantu mahasiswa mengatur mata kuliah, tugas, dan deadline dalam satu aplikasi. Pengembangan dilakukan secara berkelompok dengan pembagian tanggung jawab setiap anggota, kemudian seluruh fitur diintegrasikan dan diuji agar dapat digunakan secara bersama.
