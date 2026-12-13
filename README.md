@@ -284,3 +284,32 @@ test/
 ## 12. Penutup
 
 RITMA dikembangkan sebagai aplikasi pengelola tugas kuliah untuk membantu mahasiswa mengatur mata kuliah, tugas, dan deadline dalam satu aplikasi. Pengembangan dilakukan secara berkelompok dengan pembagian tanggung jawab setiap anggota, kemudian seluruh fitur diintegrasikan dan diuji agar dapat digunakan secara bersama.
+
+## Dokumentasi Pengujian
+
+Dokumentasi pengujian aplikasi RITMA disimpan di folder `docs/verification/`.
+
+### Hasil Pengujian Otomatis
+
+| Pengujian | File |
+|---|---|
+| Flutter Analyze | `docs/verification/flutter_analyze.txt` |
+| Flutter Test | `docs/verification/flutter_test.txt` |
+
+### Bukti Pengujian Manual
+
+Screenshot pengujian aplikasi disimpan di `docs/verification/screenshots/`, meliputi:
+
+1. Dashboard
+2. Daftar mata kuliah
+3. Tambah dan edit mata kuliah
+4. Daftar tugas
+5. Tambah dan edit tugas
+6. Perubahan status tugas
+7. Task Explorer
+8. Pencarian dan filter tugas
+9. Detail tugas
+10. Validasi penghapusan mata kuliah
+11. Penghapusan tugas dan mata kuliah
+
+Seluruh screenshot menggunakan nama file berurutan mulai dari `01-dashboard.jpeg` hingga `16-hapus-mata-kuliah.jpeg`.
