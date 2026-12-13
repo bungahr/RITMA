@@ -524,6 +524,7 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                 const SizedBox(height: 16),
 
                 DropdownButtonFormField<int>(
+                  isExpanded: true,
                   initialValue: _selectedCourseId,
                   decoration: const InputDecoration(labelText: 'Mata Kuliah'),
                   items: widget.courses
@@ -531,9 +532,13 @@ class _TaskFormDialogState extends State<TaskFormDialog> {
                       .map((course) {
                         return DropdownMenuItem<int>(
                           value: course.id,
-                          child: Text(
-                            course.name,
-                            overflow: TextOverflow.ellipsis,
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: Text(
+                              course.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         );
                       })
