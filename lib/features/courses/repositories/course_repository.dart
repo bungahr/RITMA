@@ -57,6 +57,17 @@ class CourseRepository {
     );
   }
 
+  Future<int> getTaskCountByCourse(int courseId) async {
+    final db = await _databaseHelper.database;
+
+    final result = await db.rawQuery(
+      'SELECT COUNT(*) AS total FROM tasks WHERE course_id = ?',
+      [courseId],
+    );
+
+    return (result.first['total'] as int?) ?? 0;
+  }
+
   Future<bool> deleteCourse(int id) async {
     final db = await _databaseHelper.database;
 
