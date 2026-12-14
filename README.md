@@ -185,7 +185,7 @@ cd RITMA
 Pindah ke branch integrasi:
 
 ```bash
-git switch branch-bunga
+git switch main
 ```
 
 Instal dependencies:
@@ -229,7 +229,7 @@ Berdasarkan pengujian terakhir setelah integrasi fitur dan perbaikan tampilan:
 | Pengujian | Hasil |
 |---|---|
 | Flutter Analyze | No issues found |
-| Flutter Test | 22 tests passed |
+| Flutter Test | 26 tests passed |
 
 ### 10.2 Manual Testing
 
@@ -249,8 +249,10 @@ Berdasarkan pengujian terakhir setelah integrasi fitur dan perbaikan tampilan:
 | Pencarian dan filter Task Explorer | Berhasil |
 | Menampilkan detail tugas | Berhasil |
 | Integrasi data antarf fitur | Berhasil |
+| Penggunaan aplikasi dalam mode pesawat | Berhasil |
+| Data tetap tersimpan setelah aplikasi ditutup paksa dan dibuka kembali | Berhasil |
 
-Pengujian mode pesawat dan ketahanan data setelah aplikasi ditutup paksa perlu diverifikasi secara khusus sebelum dinyatakan sebagai pengujian yang berhasil.
+Pengujian langsung pada perangkat Android menunjukkan bahwa aplikasi tetap dapat digunakan dalam mode pesawat. Data yang telah disimpan juga tetap tersedia setelah aplikasi ditutup paksa dan dibuka kembali.
 
 ## 11. Struktur Direktori
 
